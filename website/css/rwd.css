@@ -379,7 +379,8 @@ a:hover {
 }
 
 .slide[data-index="0"] img {
-    object-position: center 35%;
+    object-fit: cover;
+    object-position: center 20%;
 }
 
 .slide.active:hover img {
