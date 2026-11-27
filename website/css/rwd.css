@@ -30,6 +30,7 @@ html {
 body {
     background-color: var(--beige);
     color: var(--forest);
+
     font-family: "Courier New", monospace;
 
     min-height: 100vh;
@@ -97,6 +98,7 @@ a:hover {
 .loader p {
     font-size: 12px;
     letter-spacing: 4px;
+
     margin: 20px 0;
 }
 
@@ -142,12 +144,14 @@ a:hover {
 .identity h2 {
     font-size: 22px;
     font-weight: 500;
+
     margin-bottom: 6px;
 }
 
 .identity p {
     font-size: 11px;
     line-height: 1.6;
+
     color: var(--moss);
 }
 
@@ -186,12 +190,14 @@ a:hover {
 
 .portfolio-intro {
     text-align: center;
+
     padding: 20px;
 }
 
 .portfolio-intro p {
     font-size: 11px;
     letter-spacing: 2px;
+
     color: var(--moss);
 }
 
@@ -205,6 +211,7 @@ a:hover {
 
 .portfolio-intro em {
     font-weight: 400;
+
     color: var(--hunter);
 }
 
@@ -264,6 +271,7 @@ a:hover {
     transform: translate(-50%, -50%) scale(0.6);
 
     opacity: 0;
+
     pointer-events: none;
 
     transition:
@@ -284,7 +292,9 @@ a:hover {
         scale(1);
 
     opacity: 1;
+
     z-index: 5;
+
     pointer-events: auto;
 }
 
@@ -299,7 +309,9 @@ a:hover {
         scale(0.82);
 
     opacity: 0.85;
+
     z-index: 3;
+
     pointer-events: auto;
 }
 
@@ -314,7 +326,9 @@ a:hover {
         scale(0.82);
 
     opacity: 0.85;
+
     z-index: 3;
+
     pointer-events: auto;
 }
 
@@ -329,6 +343,7 @@ a:hover {
         scale(0.65);
 
     opacity: 0;
+
     z-index: 1;
 }
 
@@ -343,6 +358,7 @@ a:hover {
         scale(0.65);
 
     opacity: 0;
+
     z-index: 1;
 }
 
@@ -407,6 +423,7 @@ a:hover {
 
 .slide-title {
     font-family: "Playfair Display", Georgia, serif;
+
     font-size: clamp(32px, 4.5vw, 70px);
 
     margin: 15px 0;
@@ -438,6 +455,7 @@ a:hover {
 .slide.active:hover .explore,
 .slide.active:focus-visible .explore {
     opacity: 1;
+
     transform: translateY(0);
 }
 
@@ -452,6 +470,7 @@ a:hover {
     align-items: center;
 
     gap: 30px;
+
     margin-top: 10px;
 }
 
@@ -504,6 +523,7 @@ a:hover {
     justify-content: center;
 
     gap: 10px;
+
     margin-top: 22px;
 }
 
@@ -656,6 +676,7 @@ a:hover {
 
 .panel-text h2 {
     font-size: 32px;
+
     margin-bottom: 20px;
 }
 
@@ -687,6 +708,7 @@ a:hover {
     border: 1px solid var(--olive);
 
     padding: 30px;
+
     margin-bottom: 20px;
 
     transition:
@@ -764,6 +786,7 @@ a:hover {
 
 .gallery-item h3 {
     font-size: 25px;
+
     margin-top: 15px;
 }
 
@@ -792,13 +815,63 @@ a:hover {
     letter-spacing: 1px;
 }
 
+
+/* Social Media Links */
+
 .footer-links {
     display: flex;
-    gap: 20px;
+    justify-content: center;
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 25px;
 }
 
 .footer-links a {
+    position: relative;
+
+    color: var(--forest);
+
+    text-decoration: none;
+
+    font-size: 12px;
+
+    padding-bottom: 5px;
+
     transition: color 0.3s ease;
+}
+
+
+/* Animated Underline */
+
+.footer-links a::after {
+    content: "";
+
+    position: absolute;
+
+    bottom: 0;
+    left: 0;
+
+    width: 0;
+    height: 1px;
+
+    background-color: var(--olive);
+
+    transition: width 0.3s ease;
+}
+
+
+/* Social Media Hover Effect */
+
+.footer-links a:hover,
+.footer-links a:focus-visible {
+    color: var(--hunter);
+}
+
+.footer-links a:hover::after,
+.footer-links a:focus-visible::after {
+    width: 100%;
 }
 
 
@@ -907,6 +980,7 @@ a:hover {
 
     .explore {
         opacity: 1;
+
         transform: translateY(0);
     }
 
@@ -947,6 +1021,16 @@ a:hover {
         padding: 25px 15px;
 
         font-size: 9px;
+
+        gap: 20px;
+    }
+
+    .footer-links {
+        gap: 20px;
+    }
+
+    .footer-links a {
+        font-size: 11px;
     }
 
 }
