@@ -1,0 +1,969 @@
+
+/* ==============================
+   COLOUR PALETTE
+================================= */
+
+:root {
+    --beige: #F5F0E6;
+    --ivory: #FFFDF8;
+    --forest: #1F573B;
+    --hunter: #355E3B;
+    --olive: #8A9A5B;
+    --moss: #3D4D36;
+}
+
+
+/* ==============================
+   GENERAL STYLES
+================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--beige);
+    color: var(--forest);
+    font-family: "Courier New", monospace;
+
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow-x: hidden;
+}
+
+h1, h2, h3 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-weight: 400;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--olive);
+    outline-offset: 5px;
+}
+
+a {
+    color: var(--forest);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--olive);
+}
+
+
+/* ==============================
+   LOADING SCREEN
+================================= */
+
+.loader {
+    position: fixed;
+    inset: 0;
+
+    background-color: var(--forest);
+    color: var(--beige);
+
+    z-index: 9999;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    transition:
+        opacity 0.8s ease,
+        visibility 0.8s ease;
+}
+
+.loader h1 {
+    font-size: 100px;
+    letter-spacing: -5px;
+}
+
+.loader p {
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin: 20px 0;
+}
+
+#loadingNumber {
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.loading-line {
+    width: 200px;
+    height: 2px;
+
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+#loadingProgress {
+    width: 0%;
+    height: 100%;
+
+    background-color: var(--beige);
+
+    transition: width 0.1s linear;
+}
+
+.loader.hide {
+    opacity: 0;
+    visibility: hidden;
+}
+
+
+/* ==============================
+   HEADER
+================================= */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+
+    padding: 35px 45px;
+}
+
+.identity h2 {
+    font-size: 22px;
+    font-weight: 500;
+    margin-bottom: 6px;
+}
+
+.identity p {
+    font-size: 11px;
+    line-height: 1.6;
+    color: var(--moss);
+}
+
+.about-button {
+    background: transparent;
+    color: var(--forest);
+
+    border: none;
+    border-bottom: 1px solid var(--forest);
+
+    padding: 8px 0;
+
+    font-size: 13px;
+
+    transition: color 0.3s ease;
+}
+
+.about-button:hover {
+    color: var(--olive);
+}
+
+
+/* ==============================
+   PORTFOLIO INTRODUCTION
+================================= */
+
+.portfolio {
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    padding: 15px 0 35px;
+}
+
+.portfolio-intro {
+    text-align: center;
+    padding: 20px;
+}
+
+.portfolio-intro p {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--moss);
+}
+
+.portfolio-intro h1 {
+    font-size: clamp(40px, 5vw, 75px);
+
+    margin: 12px 0;
+
+    letter-spacing: -2px;
+}
+
+.portfolio-intro em {
+    font-weight: 400;
+    color: var(--hunter);
+}
+
+
+/* ==============================
+   3D HORIZONTAL CAROUSEL
+================================= */
+
+.carousel {
+    position: relative;
+
+    width: 100%;
+    height: clamp(300px, 34vw, 480px);
+
+    perspective: 1400px;
+
+    overflow: hidden;
+
+    cursor: grab;
+
+    touch-action: pan-y;
+    user-select: none;
+
+    margin: 20px 0;
+}
+
+.carousel:active {
+    cursor: grabbing;
+}
+
+.carousel-track {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    transform-style: preserve-3d;
+}
+
+.slide {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    width: 56%;
+    max-width: 900px;
+    height: 90%;
+
+    border: none;
+    border-radius: 5px;
+
+    overflow: hidden;
+
+    background-color: var(--hunter);
+
+    transform: translate(-50%, -50%) scale(0.6);
+
+    opacity: 0;
+    pointer-events: none;
+
+    transition:
+        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.6s ease,
+        filter 0.6s ease;
+
+    box-shadow: 0 15px 40px rgba(31, 87, 59, 0.12);
+}
+
+
+/* Centre Card */
+
+.slide.active {
+    transform:
+        translate(-50%, -50%)
+        translateZ(0)
+        scale(1);
+
+    opacity: 1;
+    z-index: 5;
+    pointer-events: auto;
+}
+
+
+/* Left Card */
+
+.slide.previous {
+    transform:
+        translate(-50%, -50%)
+        translateX(-105%)
+        rotateY(25deg)
+        scale(0.82);
+
+    opacity: 0.85;
+    z-index: 3;
+    pointer-events: auto;
+}
+
+
+/* Right Card */
+
+.slide.next {
+    transform:
+        translate(-50%, -50%)
+        translateX(105%)
+        rotateY(-25deg)
+        scale(0.82);
+
+    opacity: 0.85;
+    z-index: 3;
+    pointer-events: auto;
+}
+
+
+/* Hidden Left Card */
+
+.slide.far-left {
+    transform:
+        translate(-50%, -50%)
+        translateX(-200%)
+        rotateY(35deg)
+        scale(0.65);
+
+    opacity: 0;
+    z-index: 1;
+}
+
+
+/* Hidden Right Card */
+
+.slide.far-right {
+    transform:
+        translate(-50%, -50%)
+        translateX(200%)
+        rotateY(-35deg)
+        scale(0.65);
+
+    opacity: 0;
+    z-index: 1;
+}
+
+
+/* ==============================
+   CAROUSEL IMAGES
+================================= */
+
+.slide img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.8s ease;
+
+    pointer-events: none;
+}
+
+.slide[data-index="0"] img {
+    object-position: center 35%;
+}
+
+.slide.active:hover img {
+    transform: scale(1.07);
+}
+
+.slide-overlay {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        rgba(20, 35, 25, 0.15),
+        rgba(20, 35, 25, 0.55)
+    );
+
+    pointer-events: none;
+}
+
+.slide-content {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    color: var(--ivory);
+
+    text-align: center;
+
+    padding: 20px;
+
+    pointer-events: none;
+}
+
+.slide-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.slide-title {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(32px, 4.5vw, 70px);
+
+    margin: 15px 0;
+}
+
+.slide-description {
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.explore {
+    font-size: 10px;
+    letter-spacing: 3px;
+
+    margin-top: 30px;
+    padding-bottom: 7px;
+
+    border-bottom: 1px solid var(--ivory);
+
+    opacity: 0;
+
+    transform: translateY(10px);
+
+    transition:
+        opacity 0.3s ease,
+        transform 0.3s ease;
+}
+
+.slide.active:hover .explore,
+.slide.active:focus-visible .explore {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* ==============================
+   CAROUSEL CONTROLS
+================================= */
+
+.carousel-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 30px;
+    margin-top: 10px;
+}
+
+.arrow-button {
+    width: 45px;
+    height: 45px;
+
+    border: 1px solid var(--forest);
+    border-radius: 50%;
+
+    background-color: transparent;
+    color: var(--forest);
+
+    font-size: 23px;
+
+    transition: all 0.3s ease;
+}
+
+.arrow-button:hover {
+    background-color: var(--forest);
+    color: var(--beige);
+
+    transform: scale(1.08);
+}
+
+.slide-counter {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    font-size: 14px;
+}
+
+.counter-divider {
+    color: var(--olive);
+}
+
+#currentSlide {
+    font-weight: bold;
+}
+
+
+/* ==============================
+   NAVIGATION DOTS
+================================= */
+
+.dots {
+    display: flex;
+    justify-content: center;
+
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+
+    background-color: var(--olive);
+
+    border: none;
+    border-radius: 50%;
+
+    opacity: 0.5;
+
+    transition: all 0.3s ease;
+}
+
+.dot.active {
+    width: 25px;
+
+    border-radius: 10px;
+
+    background-color: var(--forest);
+
+    opacity: 1;
+}
+
+.instruction {
+    text-align: center;
+
+    color: var(--moss);
+
+    font-size: 10px;
+    letter-spacing: 2px;
+
+    margin: 25px 15px;
+}
+
+
+/* ==============================
+   INFORMATION PANEL
+================================= */
+
+.panel {
+    position: fixed;
+    inset: 0;
+
+    background-color: var(--beige);
+
+    z-index: 100;
+
+    overflow-y: auto;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform: translateY(100%);
+
+    transition:
+        transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.5s ease,
+        visibility 0.7s ease;
+}
+
+.panel[hidden] {
+    display: none;
+}
+
+.panel.open {
+    opacity: 1;
+    visibility: visible;
+
+    transform: translateY(0);
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 30px 45px;
+
+    border-bottom: 1px solid var(--olive);
+}
+
+.panel-header p {
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.close-button {
+    background-color: transparent;
+    color: var(--forest);
+
+    border: 1px solid var(--forest);
+
+    padding: 12px 20px;
+
+    transition: all 0.3s ease;
+}
+
+.close-button:hover {
+    background-color: var(--forest);
+    color: var(--beige);
+}
+
+.panel-content {
+    max-width: 1100px;
+
+    margin: auto;
+    padding: 65px 40px;
+}
+
+.panel-label {
+    font-size: 12px;
+    letter-spacing: 3px;
+
+    color: var(--hunter);
+
+    margin-bottom: 20px;
+}
+
+.panel-title {
+    font-size: clamp(45px, 7vw, 95px);
+
+    line-height: 1.1;
+    letter-spacing: -2px;
+
+    margin-bottom: 40px;
+}
+
+.panel-grid {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 50px;
+
+    align-items: center;
+}
+
+.panel-image {
+    width: 100%;
+    max-height: 500px;
+
+    object-fit: cover;
+
+    border-radius: 4px;
+}
+
+.panel-text h2 {
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.panel-text p {
+    font-size: 14px;
+    line-height: 1.9;
+
+    color: var(--moss);
+
+    margin-bottom: 20px;
+}
+
+.panel-text ul,
+.panel-text ol {
+    padding-left: 22px;
+
+    line-height: 2;
+    font-size: 14px;
+}
+
+
+/* ==============================
+   EDUCATION AND SKILLS
+================================= */
+
+.detail-card {
+    background-color: var(--ivory);
+
+    border: 1px solid var(--olive);
+
+    padding: 30px;
+    margin-bottom: 20px;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.detail-card:hover {
+    transform: translateY(-5px);
+
+    box-shadow: 0 10px 25px rgba(31, 87, 59, 0.1);
+}
+
+.detail-card span {
+    font-size: 11px;
+    letter-spacing: 2px;
+
+    color: var(--hunter);
+}
+
+.detail-card h2 {
+    font-size: 28px;
+
+    margin: 12px 0;
+}
+
+.detail-card p {
+    font-size: 14px;
+    line-height: 1.8;
+
+    color: var(--moss);
+}
+
+.skills-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 20px;
+}
+
+.skills-grid .detail-card {
+    margin-bottom: 0;
+}
+
+
+/* ==============================
+   PICTURE GALLERY
+================================= */
+
+.gallery {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 20px;
+}
+
+.gallery-item {
+    overflow: hidden;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 280px;
+
+    object-fit: cover;
+
+    transition: transform 0.5s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.05);
+}
+
+.gallery-item h3 {
+    font-size: 25px;
+    margin-top: 15px;
+}
+
+.gallery-item p {
+    font-size: 13px;
+    line-height: 1.7;
+
+    margin-top: 10px;
+}
+
+
+/* ==============================
+   FOOTER
+================================= */
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 25px 45px;
+
+    border-top: 1px solid var(--olive);
+
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.footer-links {
+    display: flex;
+    gap: 20px;
+}
+
+.footer-links a {
+    transition: color 0.3s ease;
+}
+
+
+/* ==============================
+   RESPONSIVE DESIGN: TABLET
+================================= */
+
+@media screen and (max-width: 900px) {
+
+    .header {
+        padding: 25px;
+    }
+
+    .slide {
+        width: 70%;
+    }
+
+    .carousel {
+        height: 380px;
+    }
+
+    .panel-grid {
+        gap: 25px;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer {
+        flex-wrap: wrap;
+        justify-content: center;
+
+        gap: 20px;
+
+        text-align: center;
+    }
+
+}
+
+
+/* ==============================
+   RESPONSIVE DESIGN: MOBILE
+================================= */
+
+@media screen and (max-width: 600px) {
+
+    .header {
+        padding: 20px;
+    }
+
+    .identity h2 {
+        font-size: 17px;
+    }
+
+    .identity p {
+        font-size: 10px;
+    }
+
+    .about-button {
+        font-size: 11px;
+    }
+
+    .portfolio-intro h1 {
+        font-size: 42px;
+    }
+
+    .portfolio-intro p {
+        font-size: 10px;
+        line-height: 1.7;
+    }
+
+    .carousel {
+        height: 350px;
+    }
+
+    .slide {
+        width: 78%;
+        height: 90%;
+    }
+
+    .slide.previous {
+        transform:
+            translate(-50%, -50%)
+            translateX(-100%)
+            rotateY(20deg)
+            scale(0.8);
+    }
+
+    .slide.next {
+        transform:
+            translate(-50%, -50%)
+            translateX(100%)
+            rotateY(-20deg)
+            scale(0.8);
+    }
+
+    .slide-title {
+        font-size: 38px;
+    }
+
+    .slide-label {
+        font-size: 8px;
+        letter-spacing: 2px;
+    }
+
+    .explore {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .instruction {
+        font-size: 9px;
+        line-height: 1.8;
+    }
+
+    .panel-header {
+        padding: 20px;
+    }
+
+    .panel-header p {
+        font-size: 9px;
+    }
+
+    .panel-content {
+        padding: 40px 20px;
+    }
+
+    .panel-grid,
+    .skills-grid,
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .panel-title {
+        font-size: 48px;
+    }
+
+    .gallery-item img {
+        height: 300px;
+    }
+
+    .footer {
+        flex-direction: column;
+
+        padding: 25px 15px;
+
+        font-size: 9px;
+    }
+
+}
+
+
+/* ==============================
+   REDUCED MOTION
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+
+}
