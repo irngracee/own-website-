@@ -1,4 +1,98 @@
 
+
+// ==============================
+// DARK MODE AND DEFAULT MODE
+// ==============================
+
+const themeToggle = document.getElementById("themeToggle");
+const themeIcon = document.getElementById("themeIcon");
+const themeText = document.getElementById("themeText");
+
+
+// Retrieve Saved Theme
+
+let savedTheme = "default";
+
+try {
+    savedTheme = localStorage.getItem("iggTheme") || "default";
+} catch (error) {
+    savedTheme = "default";
+}
+
+
+// Apply Website Theme
+
+function applyWebsiteTheme(theme) {
+
+    if (theme === "dark") {
+
+        document.body.classList.add("dark-mode");
+
+        themeIcon.textContent = "☀";
+
+        themeText.textContent = "Default Mode";
+
+        themeToggle.setAttribute(
+            "aria-label",
+            "Switch to default mode"
+        );
+
+    } else {
+
+        document.body.classList.remove("dark-mode");
+
+        themeIcon.textContent = "☾";
+
+        themeText.textContent = "Dark Mode";
+
+        themeToggle.setAttribute(
+            "aria-label",
+            "Switch to dark mode"
+        );
+
+    }
+
+}
+
+
+// Apply Theme When Website Opens
+
+applyWebsiteTheme(savedTheme);
+
+
+// Switch Website Theme
+
+themeToggle.addEventListener("click", function () {
+
+    let selectedTheme;
+
+    if (document.body.classList.contains("dark-mode")) {
+
+        selectedTheme = "default";
+
+    } else {
+
+        selectedTheme = "dark";
+
+    }
+
+    applyWebsiteTheme(selectedTheme);
+
+    // Save User Preference
+
+    try {
+
+        localStorage.setItem("iggTheme", selectedTheme);
+
+    } catch (error) {
+
+        // Theme can still work without local storage.
+
+    }
+
+});
+
+
 // ==============================
 // LOADING SCREEN
 // ==============================
@@ -399,7 +493,7 @@ const panelData = [
     <p class="panel-label">02 / MY JOURNEY</p>
 
     <h1 class="panel-title">
-        Education & <em>Achievements.</em>
+        Education &amp; <em>Achievements.</em>
     </h1>
 
     <div class="detail-card">
@@ -444,7 +538,7 @@ const panelData = [
 
         <span>PERSONAL DEVELOPMENT</span>
 
-        <h2>Leadership & Creativity</h2>
+        <h2>Leadership &amp; Creativity</h2>
 
         <p>
             Throughout my academic journey, I have developed
@@ -624,7 +718,7 @@ const panelData = [
 
         <img
             class="panel-image"
-            src="images/motorcycle.jpg"
+            src="images/dream.jpg"
             alt="My Dream Motorcycle"
         >
 
@@ -709,6 +803,8 @@ function openPanel(index) {
 
 function closePanel() {
 
+    clearTimeout(panelTimer);
+
     infoPanel.classList.remove("open");
 
     panelTimer = setTimeout(function () {
@@ -789,6 +885,125 @@ document.addEventListener("keydown", function (event) {
     }
 
 });
+
+
+// ==============================
+// CUSTOM SPARKLE CURSOR
+// ==============================
+
+const sparkleCursor = document.getElementById("sparkleCursor");
+
+const mouseDevice = window.matchMedia(
+    "(hover: hover) and (pointer: fine)"
+);
+
+const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+);
+
+
+// Move Sparkle Cursor
+
+document.addEventListener("pointermove", function (event) {
+
+    if (
+        !mouseDevice.matches ||
+        reducedMotion.matches ||
+        event.pointerType !== "mouse"
+    ) {
+
+        hideSparkle();
+
+        return;
+
+    }
+
+    document.body.classList.add("custom-cursor");
+
+    sparkleCursor.classList.add("visible");
+
+    sparkleCursor.style.left = event.clientX + "px";
+
+    sparkleCursor.style.top = event.clientY + "px";
+
+
+    // Hover Over Clickable Elements
+
+    if (event.target.closest("button, a, .slide")) {
+
+        sparkleCursor.classList.add("hover");
+
+    } else {
+
+        sparkleCursor.classList.remove("hover");
+
+    }
+
+});
+
+
+// Click Animation
+
+document.addEventListener("pointerdown", function (event) {
+
+    if (
+        mouseDevice.matches &&
+        !reducedMotion.matches &&
+        event.pointerType === "mouse"
+    ) {
+
+        sparkleCursor.classList.add("click");
+
+    }
+
+});
+
+
+// Release Animation
+
+window.addEventListener("pointerup", function () {
+
+    sparkleCursor.classList.remove("click");
+
+});
+
+window.addEventListener("pointercancel", function () {
+
+    sparkleCursor.classList.remove("click");
+
+});
+
+
+// Hide Sparkle and Restore Normal Cursor
+
+function hideSparkle() {
+
+    sparkleCursor.classList.remove(
+        "visible",
+        "hover",
+        "click"
+    );
+
+    document.body.classList.remove("custom-cursor");
+
+}
+
+
+// Hide Cursor When Leaving Website
+
+document.documentElement.addEventListener(
+    "pointerleave",
+    hideSparkle
+);
+
+window.addEventListener("blur", hideSparkle);
+
+
+// Handle Changes in Input Device
+
+mouseDevice.addEventListener("change", hideSparkle);
+
+reducedMotion.addEventListener("change", hideSparkle);
 
 
 // ==============================

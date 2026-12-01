@@ -1,9 +1,9 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -12,7 +12,6 @@
     <link rel="stylesheet" href="css/rwd.css">
 
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-
 </head>
 
 <body>
@@ -20,9 +19,7 @@
     <!-- Loading Screen -->
 
     <div class="loader" id="loader">
-
         <h1>IGG.</h1>
-
         <p>WELCOME TO MY WORLD</p>
 
         <span id="loadingNumber">0%</span>
@@ -30,7 +27,6 @@
         <div class="loading-line">
             <div id="loadingProgress"></div>
         </div>
-
     </div>
 
 
@@ -39,18 +35,28 @@
     <header class="header">
 
         <div class="identity">
-
             <h2>Irene Grace Gabuyo</h2>
-
             <p>Computer Science Student</p>
-
             <p>Cybersecurity &amp; Forensics</p>
-
         </div>
 
-        <button class="about-button" onclick="openPanel(0)">
-            About Me &#8599;
-        </button>
+        <div class="header-actions">
+
+            <!-- Dark and Default Mode Button -->
+
+            <button class="theme-button" id="themeToggle"
+                    aria-label="Switch to dark mode">
+
+                <span id="themeIcon">&#9790;</span>
+                <span id="themeText">Dark Mode</span>
+
+            </button>
+
+            <button class="about-button" onclick="openPanel(0)">
+                About Me &#8599;
+            </button>
+
+        </div>
 
     </header>
 
@@ -147,7 +153,7 @@
                 </button>
 
 
-                <!-- Card 3: Skills -->
+                <!-- Card 3: My Skills -->
 
                 <button class="slide" data-index="2">
 
@@ -182,7 +188,7 @@
                 </button>
 
 
-                <!-- Card 4: Interests -->
+                <!-- Card 4: My Interests -->
 
                 <button class="slide" data-index="3">
 
@@ -217,7 +223,7 @@
                 </button>
 
 
-                <!-- Card 5: Dreams -->
+                <!-- Card 5: My Dreams -->
 
                 <button class="slide" data-index="4">
 
@@ -260,29 +266,23 @@
 
         <div class="carousel-controls">
 
-            <button
-                class="arrow-button"
-                id="prevButton"
-                aria-label="Previous slide"
-            >
+            <button class="arrow-button"
+                    id="prevButton"
+                    aria-label="Previous slide">
                 &#8592;
             </button>
 
             <div class="slide-counter">
 
                 <span id="currentSlide">01</span>
-
                 <span class="counter-divider">/</span>
-
                 <span>05</span>
 
             </div>
 
-            <button
-                class="arrow-button"
-                id="nextButton"
-                aria-label="Next slide"
-            >
+            <button class="arrow-button"
+                    id="nextButton"
+                    aria-label="Next slide">
                 &#8594;
             </button>
 
@@ -302,24 +302,20 @@
 
     <!-- Information Panel -->
 
-    <div
-        class="panel"
-        id="infoPanel"
-        role="dialog"
-        aria-modal="true"
-        aria-label="Portfolio information"
-        hidden
-    >
+    <div class="panel"
+         id="infoPanel"
+         role="dialog"
+         aria-modal="true"
+         aria-label="Portfolio information"
+         hidden>
 
         <div class="panel-header">
 
             <p>IGG. — PERSONAL PORTFOLIO</p>
 
-            <button
-                class="close-button"
-                id="closeButton"
-                onclick="closePanel()"
-            >
+            <button class="close-button"
+                    id="closeButton"
+                    onclick="closePanel()">
                 CLOSE &#10005;
             </button>
 
@@ -338,27 +334,21 @@
 
         <div class="footer-links">
 
-            <a
-                href="https://www.instagram.com/needsomegraceee/"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
+            <a href="https://www.instagram.com/needsomegraceee/"
+               target="_blank"
+               rel="noopener noreferrer">
                 Instagram &#8599;
             </a>
 
-            <a
-                href="https://www.facebook.com/irenegrace.gabuyo/"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
+            <a href="https://www.facebook.com/irenegrace.gabuyo/"
+               target="_blank"
+               rel="noopener noreferrer">
                 Facebook &#8599;
             </a>
 
-            <a
-                href="https://github.com/irngracee"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
+            <a href="https://github.com/irngracee"
+               target="_blank"
+               rel="noopener noreferrer">
                 GitHub &#8599;
             </a>
 
@@ -367,6 +357,25 @@
         <p>PHILIPPINES &copy; 2026</p>
 
     </footer>
+
+
+    <!-- Custom Sparkle Cursor -->
+
+    <div class="sparkle-cursor"
+         id="sparkleCursor"
+         aria-hidden="true">
+
+        <svg viewBox="0 0 32 32">
+
+            <path d="M16 0
+                     Q17 14 32 16
+                     Q17 18 16 32
+                     Q14 18 0 16
+                     Q14 14 16 0Z"/>
+
+        </svg>
+
+    </div>
 
 
     <!-- External JavaScript -->
