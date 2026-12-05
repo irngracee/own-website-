@@ -2,20 +2,20 @@
 
 const playlist = [
     {
-        title: "Song One",
-        artist: "Artist Name",
+        title: "High School in Jakarta",
+        artist: "NIKI",
         file: "music/song1.mp3",
         cover: ""
     },
     {
-        title: "Song Two",
-        artist: "Artist Name",
+        title: "santa doesn't know you like I do",
+        artist: "Sabrina Carpenter",
         file: "music/song2.mp3",
         cover: ""
     },
     {
-        title: "Song Three",
-        artist: "Artist Name",
+        title: "Sanctuary",
+        artist: "Joji",
         file: "music/song3.mp3",
         cover: ""
     }
