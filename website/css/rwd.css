@@ -130,6 +130,7 @@ input:focus-visible {
 
 #loadingProgress {
     width: 0%;
+    height: 100%;
     background-color: #F5F0E6;
     transition: width 0.1s linear;
 }
@@ -145,6 +146,9 @@ body.dark-mode .loader {
 }
 
 .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
     padding: 35px 45px;
 }
 
@@ -161,10 +165,13 @@ body.dark-mode .loader {
 }
 
 .header-actions {
+    display: flex;
+    align-items: center;
     gap: 25px;
 }
 
 .about-button {
+    background: transparent;
     color: var(--forest);
     border: none;
     border-bottom: 1px solid var(--forest);
@@ -178,6 +185,7 @@ body.dark-mode .loader {
 }
 
 .theme-button {
+    background: transparent;
     color: var(--forest);
     border: 1px solid var(--forest);
     border-radius: 30px;
@@ -208,6 +216,7 @@ body.dark-mode .loader {
 }
 
 .portfolio-intro {
+    text-align: center;
     padding: 20px;
 }
 
@@ -379,6 +388,9 @@ body.dark-mode .loader {
 }
 
 .carousel-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
     gap: 30px;
     margin-top: 10px;
 }
@@ -388,6 +400,7 @@ body.dark-mode .loader {
     height: 45px;
     border: 1px solid var(--forest);
     border-radius: 50%;
+    background: transparent;
     color: var(--forest);
     font-size: 20px;
     padding: 0;
@@ -416,6 +429,8 @@ body.dark-mode .loader {
 }
 
 .dots {
+    display: flex;
+    justify-content: center;
     gap: 10px;
     margin-top: 22px;
 }
@@ -439,6 +454,7 @@ body.dark-mode .loader {
 }
 
 .instruction {
+    text-align: center;
     font-size: 10px;
     letter-spacing: 2px;
     color: var(--moss);
@@ -462,17 +478,35 @@ body.dark-mode .loader {
     transform: none;
 }
 
-.panel-header {
+#infoPanel .panel-header {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
     padding: 30px 45px;
     border-bottom: 1px solid var(--olive);
 }
 
-.panel-header p {
+#infoPanel .panel-header p {
     font-size: 11px;
     letter-spacing: 2px;
+    margin: 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
 
-.close-button {
+#infoPanel .panel-header .close-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin: 0 0 0 auto;
+    flex: 0 0 auto;
+    white-space: nowrap;
+    background: transparent;
     border: 1px solid var(--forest);
     color: var(--forest);
     border-radius: 0;
@@ -480,7 +514,7 @@ body.dark-mode .loader {
     font-size: 12px;
 }
 
-.close-button:hover {
+#infoPanel .panel-header .close-button:hover {
     background-color: var(--forest);
     color: var(--beige);
 }
@@ -587,6 +621,10 @@ body.dark-mode .loader {
 }
 
 .footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
     padding: 25px 45px 95px;
     border-top: 1px solid var(--olive);
     font-size: 10px;
@@ -595,6 +633,9 @@ body.dark-mode .loader {
 }
 
 .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 25px;
 }
 
@@ -1108,12 +1149,17 @@ body.dark-mode .loader {
         line-height: 1.8;
     }
 
-    .panel-header {
+    #infoPanel .panel-header {
         padding: 20px;
     }
 
-    .panel-header p {
+    #infoPanel .panel-header p {
         font-size: 9px;
+    }
+
+    #infoPanel .panel-header .close-button {
+        padding: 10px 14px;
+        font-size: 11px;
     }
 
     .panel-content {
