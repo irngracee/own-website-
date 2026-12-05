@@ -1,116 +1,415 @@
+// Music playlist
 
+const playlist = [
+    {
+        title: "Song One",
+        artist: "Artist Name",
+        file: "music/song1.mp3",
+        cover: ""
+    },
+    {
+        title: "Song Two",
+        artist: "Artist Name",
+        file: "music/song2.mp3",
+        cover: ""
+    },
+    {
+        title: "Song Three",
+        artist: "Artist Name",
+        file: "music/song3.mp3",
+        cover: ""
+    }
+];
 
-// ==============================
-// DARK MODE AND DEFAULT MODE
-// ==============================
+const audio = document.getElementById("backgroundMusic");
+const vinyl = document.getElementById("vinyl");
+const miniVinyl = document.getElementById("miniVinyl");
 
-const themeToggle = document.getElementById("themeToggle");
-const themeIcon = document.getElementById("themeIcon");
-const themeText = document.getElementById("themeText");
+const songTitle = document.getElementById("songTitle");
+const artistName = document.getElementById("artistName");
+const musicStatus = document.getElementById("musicStatus");
+const albumCover = document.getElementById("albumCover");
+const vinylLabel = document.getElementById("vinylLabel");
 
+const playButton = document.getElementById("playButton");
+const playIcon = document.getElementById("playIcon");
+const previousSong = document.getElementById("previousSong");
+const nextSong = document.getElementById("nextSong");
 
-// Retrieve Saved Theme
+const musicProgress = document.getElementById("musicProgress");
+const currentTime = document.getElementById("currentTime");
+const duration = document.getElementById("duration");
 
-let savedTheme = "default";
+const volumeSlider = document.getElementById("volumeSlider");
+const volumeValue = document.getElementById("volumeValue");
+const volumeIcon = document.getElementById("volumeIcon");
+const muteButton = document.getElementById("muteButton");
 
-try {
-    savedTheme = localStorage.getItem("iggTheme") || "default";
-} catch (error) {
-    savedTheme = "default";
-}
+const musicPlayer = document.getElementById("musicPlayer");
+const minimizePlayer = document.getElementById("minimizePlayer");
+const expandPlayer = document.getElementById("expandPlayer");
 
+let songIndex = 0;
+let trackVersion = 0;
 
-// Apply Website Theme
+audio.volume = 0.35;
 
-function applyWebsiteTheme(theme) {
+function loadSong(index) {
 
-    if (theme === "dark") {
+    trackVersion++;
 
-        document.body.classList.add("dark-mode");
+    audio.pause();
 
-        themeIcon.textContent = "☀";
+    const song = playlist[index];
 
-        themeText.textContent = "Default Mode";
+    songTitle.textContent = song.title;
+    artistName.textContent = song.artist;
 
-        themeToggle.setAttribute(
-            "aria-label",
-            "Switch to default mode"
-        );
+    audio.src = song.file;
+    audio.load();
 
-    } else {
+    albumCover.hidden = true;
+    vinylLabel.hidden = false;
+    albumCover.removeAttribute("src");
 
-        document.body.classList.remove("dark-mode");
-
-        themeIcon.textContent = "☾";
-
-        themeText.textContent = "Dark Mode";
-
-        themeToggle.setAttribute(
-            "aria-label",
-            "Switch to dark mode"
-        );
-
+    if (song.cover) {
+        albumCover.src = song.cover;
     }
 
+    musicProgress.value = 0;
+    currentTime.textContent = "0:00";
+    duration.textContent = "0:00";
+
+    updatePlayback(false, "READY TO PLAY");
+
 }
 
+albumCover.addEventListener("load", function () {
 
-// Apply Theme When Website Opens
+    albumCover.hidden = false;
+    vinylLabel.hidden = true;
 
-applyWebsiteTheme(savedTheme);
+});
 
+albumCover.addEventListener("error", function () {
 
-// Switch Website Theme
+    albumCover.hidden = true;
+    vinylLabel.hidden = false;
 
-themeToggle.addEventListener("click", function () {
+});
 
-    let selectedTheme;
+async function playMusic() {
 
-    if (document.body.classList.contains("dark-mode")) {
-
-        selectedTheme = "default";
-
-    } else {
-
-        selectedTheme = "dark";
-
-    }
-
-    applyWebsiteTheme(selectedTheme);
-
-    // Save User Preference
+    const version = trackVersion;
 
     try {
 
-        localStorage.setItem("iggTheme", selectedTheme);
+        await audio.play();
 
     } catch (error) {
 
-        // Theme can still work without local storage.
+        if (
+            version === trackVersion &&
+            error.name !== "AbortError"
+        ) {
+
+            updatePlayback(false, "UNABLE TO PLAY SONG");
+
+        }
+
+    }
+
+}
+
+function pauseMusic() {
+
+    audio.pause();
+
+}
+
+function updatePlayback(playing, status) {
+
+    vinyl.classList.toggle("playing", playing);
+    miniVinyl.classList.toggle("playing", playing);
+
+    playIcon.className = playing
+        ? "bi bi-pause-fill"
+        : "bi bi-play-fill";
+
+    playButton.setAttribute(
+        "aria-label",
+        playing ? "Pause music" : "Play music"
+    );
+
+    musicStatus.textContent = status;
+
+}
+
+playButton.addEventListener("click", function () {
+
+    if (audio.paused) {
+        playMusic();
+    } else {
+        pauseMusic();
+    }
+
+});
+
+audio.addEventListener("playing", function () {
+
+    updatePlayback(true, "NOW PLAYING");
+
+});
+
+audio.addEventListener("pause", function () {
+
+    if (audio.paused && !audio.error) {
+        updatePlayback(false, "PAUSED");
+    }
+
+});
+
+audio.addEventListener("error", function () {
+
+    updatePlayback(false, "MP3 UNAVAILABLE");
+
+});
+
+function nextTrack() {
+
+    songIndex = (songIndex + 1) % playlist.length;
+
+    loadSong(songIndex);
+    playMusic();
+
+}
+
+function previousTrack() {
+
+    songIndex =
+        (songIndex - 1 + playlist.length) % playlist.length;
+
+    loadSong(songIndex);
+    playMusic();
+
+}
+
+nextSong.addEventListener("click", nextTrack);
+previousSong.addEventListener("click", previousTrack);
+
+audio.addEventListener("ended", nextTrack);
+
+function formatTime(seconds) {
+
+    if (!Number.isFinite(seconds)) {
+        return "0:00";
+    }
+
+    const minutes = Math.floor(seconds / 60);
+    const remainingSeconds = Math.floor(seconds % 60);
+
+    return minutes + ":" +
+        String(remainingSeconds).padStart(2, "0");
+
+}
+
+function updateMusicProgress() {
+
+    currentTime.textContent = formatTime(audio.currentTime);
+    duration.textContent = formatTime(audio.duration);
+
+    if (Number.isFinite(audio.duration) && audio.duration > 0) {
+
+        musicProgress.value =
+            (audio.currentTime / audio.duration) * 100;
+
+    } else {
+
+        musicProgress.value = 0;
+
+    }
+
+}
+
+audio.addEventListener("loadedmetadata", updateMusicProgress);
+audio.addEventListener("durationchange", updateMusicProgress);
+audio.addEventListener("timeupdate", updateMusicProgress);
+
+musicProgress.addEventListener("input", function () {
+
+    if (Number.isFinite(audio.duration) && audio.duration > 0) {
+
+        audio.currentTime =
+            (Number(musicProgress.value) / 100) * audio.duration;
 
     }
 
 });
 
+function updateVolume() {
 
-// ==============================
-// LOADING SCREEN
-// ==============================
+    const volume = audio.muted ? 0 : audio.volume;
 
-let progress = 0;
+    volumeSlider.value = volume;
+    volumeValue.textContent = Math.round(volume * 100) + "%";
+
+    if (volume === 0) {
+
+        volumeIcon.className = "bi bi-volume-mute-fill";
+
+    } else if (volume < 0.5) {
+
+        volumeIcon.className = "bi bi-volume-down-fill";
+
+    } else {
+
+        volumeIcon.className = "bi bi-volume-up-fill";
+
+    }
+
+    muteButton.setAttribute(
+        "aria-label",
+        volume === 0 ? "Unmute music" : "Mute music"
+    );
+
+}
+
+volumeSlider.addEventListener("input", function () {
+
+    audio.muted = false;
+    audio.volume = Number(volumeSlider.value);
+
+    updateVolume();
+
+});
+
+muteButton.addEventListener("click", function () {
+
+    if (audio.muted || audio.volume === 0) {
+
+        if (audio.volume === 0) {
+            audio.volume = 0.35;
+        }
+
+        audio.muted = false;
+
+    } else {
+
+        audio.muted = true;
+
+    }
+
+    updateVolume();
+
+});
+
+audio.addEventListener("volumechange", updateVolume);
+
+function minimizeMusic(moveFocus = true) {
+
+    musicPlayer.hidden = true;
+    expandPlayer.hidden = false;
+
+    if (moveFocus) {
+        expandPlayer.focus();
+    }
+
+}
+
+function expandMusic() {
+
+    musicPlayer.hidden = false;
+    expandPlayer.hidden = true;
+
+    minimizePlayer.focus();
+
+}
+
+minimizePlayer.addEventListener("click", function () {
+
+    minimizeMusic();
+
+});
+
+expandPlayer.addEventListener("click", expandMusic);
+
+if (window.innerWidth <= 600) {
+    minimizeMusic(false);
+}
+
+loadSong(songIndex);
+updateVolume();
+
+// Dark and default mode
+
+const themeToggle = document.getElementById("themeToggle");
+const themeIcon = document.getElementById("themeIcon");
+const themeText = document.getElementById("themeText");
+
+let savedTheme = "default";
+
+try {
+
+    savedTheme = localStorage.getItem("iggTheme") || "default";
+
+} catch (error) {}
+
+function applyTheme(theme) {
+
+    const isDark = theme === "dark";
+
+    document.body.classList.toggle("dark-mode", isDark);
+
+    document.documentElement.setAttribute(
+        "data-bs-theme",
+        isDark ? "dark" : "light"
+    );
+
+    themeIcon.className = isDark
+        ? "bi bi-sun"
+        : "bi bi-moon-stars";
+
+    themeText.textContent = isDark
+        ? "Default Mode"
+        : "Dark Mode";
+
+    themeToggle.setAttribute(
+        "aria-label",
+        isDark ? "Switch to default mode" : "Switch to dark mode"
+    );
+
+}
+
+applyTheme(savedTheme);
+
+themeToggle.addEventListener("click", function () {
+
+    const selectedTheme =
+        document.body.classList.contains("dark-mode")
+            ? "default"
+            : "dark";
+
+    applyTheme(selectedTheme);
+
+    try {
+
+        localStorage.setItem("iggTheme", selectedTheme);
+
+    } catch (error) {}
+
+});
 
 const loader = document.getElementById("loader");
-
 const loadingNumber = document.getElementById("loadingNumber");
-
 const loadingProgress = document.getElementById("loadingProgress");
+
+let progress = 0;
 
 const loadingTimer = setInterval(function () {
 
     progress += 2;
 
     loadingNumber.textContent = progress + "%";
-
     loadingProgress.style.width = progress + "%";
 
     if (progress >= 100) {
@@ -127,37 +426,18 @@ const loadingTimer = setInterval(function () {
 
 }, 25);
 
+// Portfolio carousel
 
-// ==============================
-// CAROUSEL VARIABLES
-// ==============================
-
-const slides = document.querySelectorAll(".slide");
-
+const slides = document.querySelectorAll(".portfolio-slide");
 const carousel = document.getElementById("carousel");
-
 const prevButton = document.getElementById("prevButton");
-
 const nextButton = document.getElementById("nextButton");
-
 const currentSlide = document.getElementById("currentSlide");
-
 const dotsContainer = document.getElementById("dots");
-
-const infoPanel = document.getElementById("infoPanel");
-
-const panelContent = document.getElementById("panelContent");
-
-const closeButton = document.getElementById("closeButton");
 
 let activeIndex = 0;
 
 const totalSlides = slides.length;
-
-
-// ==============================
-// CREATE NAVIGATION DOTS
-// ==============================
 
 for (let i = 0; i < totalSlides; i++) {
 
@@ -165,15 +445,11 @@ for (let i = 0; i < totalSlides; i++) {
 
     dot.classList.add("dot");
 
-    dot.setAttribute(
-        "aria-label",
-        "Go to slide " + (i + 1)
-    );
+    dot.setAttribute("aria-label", "Go to slide " + (i + 1));
 
     dot.addEventListener("click", function () {
 
         activeIndex = i;
-
         updateCarousel();
 
     });
@@ -183,11 +459,6 @@ for (let i = 0; i < totalSlides; i++) {
 }
 
 const dots = document.querySelectorAll(".dot");
-
-
-// ==============================
-// UPDATE CAROUSEL
-// ==============================
 
 function updateCarousel() {
 
@@ -201,7 +472,7 @@ function updateCarousel() {
             "far-right"
         );
 
-        let position =
+        const position =
             (index - activeIndex + totalSlides) % totalSlides;
 
         if (position === 0) {
@@ -226,12 +497,14 @@ function updateCarousel() {
 
         }
 
-        slide.tabIndex = position === 0 ? 0 : -1;
+        const visible =
+            position === 0 ||
+            position === 1 ||
+            position === totalSlides - 1;
 
-        slide.setAttribute(
-            "aria-hidden",
-            position === 0 ? "false" : "true"
-        );
+        slide.tabIndex = visible ? 0 : -1;
+
+        slide.setAttribute("aria-hidden", !visible);
 
     });
 
@@ -254,15 +527,9 @@ function updateCarousel() {
 
 }
 
-
-// ==============================
-// NEXT AND PREVIOUS BUTTONS
-// ==============================
-
 function nextSlide() {
 
-    activeIndex =
-        (activeIndex + 1) % totalSlides;
+    activeIndex = (activeIndex + 1) % totalSlides;
 
     updateCarousel();
 
@@ -278,19 +545,13 @@ function previousSlide() {
 }
 
 nextButton.addEventListener("click", nextSlide);
-
 prevButton.addEventListener("click", previousSlide);
-
-
-// ==============================
-// MOUSE SCROLL
-// ==============================
 
 let scrollLocked = false;
 
 carousel.addEventListener("wheel", function (event) {
 
-    if (!infoPanel.hidden || event.ctrlKey) {
+    if (event.ctrlKey) {
         return;
     }
 
@@ -300,10 +561,10 @@ carousel.addEventListener("wheel", function (event) {
         return;
     }
 
-    let direction =
+    const direction =
         Math.abs(event.deltaX) > Math.abs(event.deltaY)
-        ? event.deltaX
-        : event.deltaY;
+            ? event.deltaX
+            : event.deltaY;
 
     if (Math.abs(direction) < 10) {
         return;
@@ -329,17 +590,9 @@ carousel.addEventListener("wheel", function (event) {
 
 }, { passive: false });
 
-
-// ==============================
-// MOUSE DRAGGING AND MOBILE SWIPE
-// ==============================
-
 let startX = 0;
-
 let isDragging = false;
-
 let wasDragged = false;
-
 let activePointer = null;
 
 carousel.addEventListener("pointerdown", function (event) {
@@ -349,11 +602,8 @@ carousel.addEventListener("pointerdown", function (event) {
     }
 
     startX = event.clientX;
-
     isDragging = true;
-
     wasDragged = false;
-
     activePointer = event.pointerId;
 
 });
@@ -364,24 +614,21 @@ window.addEventListener("pointerup", function (event) {
         return;
     }
 
-    let distance = event.clientX - startX;
+    const distance = event.clientX - startX;
 
     if (distance < -50) {
 
         nextSlide();
-
         wasDragged = true;
 
     } else if (distance > 50) {
 
         previousSlide();
-
         wasDragged = true;
 
     }
 
     isDragging = false;
-
     activePointer = null;
 
     setTimeout(function () {
@@ -395,15 +642,9 @@ window.addEventListener("pointerup", function (event) {
 window.addEventListener("pointercancel", function () {
 
     isDragging = false;
-
     activePointer = null;
 
 });
-
-
-// ==============================
-// CLICKABLE CAROUSEL CARDS
-// ==============================
 
 slides.forEach(function (slide, index) {
 
@@ -420,7 +661,6 @@ slides.forEach(function (slide, index) {
         } else {
 
             activeIndex = index;
-
             updateCarousel();
 
         }
@@ -429,31 +669,28 @@ slides.forEach(function (slide, index) {
 
 });
 
-
-// ==============================
-// INFORMATION PANEL CONTENT
-// ==============================
+// Portfolio information
 
 const panelData = [
-
-    // CARD 1: ABOUT ME
 
     `
     <p class="panel-label">01 / INTRODUCTION</p>
 
-    <h1 class="panel-title">
+    <h1 class="panel-title" id="panelTitle">
         A little <em>about me.</em>
     </h1>
 
-    <div class="panel-grid">
+    <div class="row g-5 align-items-center">
 
-        <img
-            class="panel-image"
-            src="images/profile.jpg"
-            alt="My Profile Picture"
-        >
+        <div class="col-12 col-md-6">
 
-        <div class="panel-text">
+            <img class="panel-image"
+                src="images/profile.jpg"
+                alt="My Profile Picture">
+
+        </div>
+
+        <div class="col-12 col-md-6 panel-text">
 
             <h2>Irene Grace A. Gabuyo</h2>
 
@@ -486,179 +723,232 @@ const panelData = [
     </div>
     `,
 
-
-    // CARD 2: EDUCATION
-
     `
     <p class="panel-label">02 / MY JOURNEY</p>
 
-    <h1 class="panel-title">
+    <h1 class="panel-title" id="panelTitle">
         Education &amp; <em>Achievements.</em>
     </h1>
 
-    <div class="detail-card">
+    <div class="row g-4">
 
-        <span>COLLEGE / PRESENT</span>
+        <div class="col-12 col-md-6">
 
-        <h2>Asia Pacific College</h2>
+            <div class="card detail-card h-100">
 
-        <p>
-            Bachelor of Science in Computer Science,
-            specialising in Cybersecurity and Forensics.
-        </p>
+                <span>COLLEGE / PRESENT</span>
 
-    </div>
+                <h2>Asia Pacific College</h2>
 
-    <div class="detail-card">
+                <p>
+                    Bachelor of Science in Computer Science,
+                    specialising in Cybersecurity and Forensics.
+                </p>
 
-        <span>SENIOR HIGH SCHOOL</span>
+            </div>
 
-        <h2>STI Global City</h2>
+        </div>
 
-        <p>
-            Information Technology Strand.
-        </p>
+        <div class="col-12 col-md-6">
 
-    </div>
+            <div class="card detail-card h-100">
 
-    <div class="detail-card">
+                <span>SENIOR HIGH SCHOOL</span>
 
-        <span>JUNIOR HIGH SCHOOL</span>
+                <h2>STI Global City</h2>
 
-        <h2>Benigno "Ninoy" S. Aquino High School</h2>
+                <p>Information Technology Strand.</p>
 
-        <p>
-            An important part of my academic journey
-            and personal development.
-        </p>
+            </div>
 
-    </div>
+        </div>
 
-    <div class="detail-card">
+        <div class="col-12 col-md-6">
 
-        <span>PERSONAL DEVELOPMENT</span>
+            <div class="card detail-card h-100">
 
-        <h2>Leadership &amp; Creativity</h2>
+                <span>JUNIOR HIGH SCHOOL</span>
 
-        <p>
-            Throughout my academic journey, I have developed
-            my leadership, communication and creative skills
-            through different school activities and experiences.
-        </p>
+                <h2>Benigno "Ninoy" S. Aquino High School</h2>
+
+                <p>
+                    An important part of my academic journey
+                    and personal development.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-12 col-md-6">
+
+            <div class="card detail-card h-100">
+
+                <span>PERSONAL DEVELOPMENT</span>
+
+                <h2>Leadership &amp; Creativity</h2>
+
+                <p>
+                    Throughout my academic journey,
+                    I have developed my leadership,
+                    communication and creative skills
+                    through different school activities.
+                </p>
+
+            </div>
+
+        </div>
 
     </div>
     `,
-
-
-    // CARD 3: MY SKILLS
 
     `
     <p class="panel-label">03 / WHAT I DO</p>
 
-    <h1 class="panel-title">
+    <h1 class="panel-title" id="panelTitle">
         Technology meets <em>creativity.</em>
     </h1>
 
-    <div class="skills-grid">
+    <div class="row g-4">
 
-        <div class="detail-card">
+        <div class="col-12 col-sm-6 col-lg-4">
 
-            <span>01 / WEB DEVELOPMENT</span>
+            <div class="card detail-card h-100">
 
-            <h2>HTML</h2>
+                <span>01 / WEB DEVELOPMENT</span>
 
-            <p>
-                Creating the structure and content of websites.
-            </p>
+                <h2>HTML</h2>
 
-        </div>
+                <p>
+                    Creating the structure and content of websites.
+                </p>
 
-        <div class="detail-card">
-
-            <span>02 / WEB DESIGN</span>
-
-            <h2>CSS</h2>
-
-            <p>
-                Designing responsive layouts using
-                Flexbox, Grid and styling techniques.
-            </p>
+            </div>
 
         </div>
 
-        <div class="detail-card">
+        <div class="col-12 col-sm-6 col-lg-4">
 
-            <span>03 / INTERACTIVITY</span>
+            <div class="card detail-card h-100">
 
-            <h2>JavaScript</h2>
+                <span>02 / WEB DESIGN</span>
 
-            <p>
-                Learning to create interactive and dynamic
-                website features.
-            </p>
+                <h2>CSS</h2>
 
-        </div>
+                <p>
+                    Designing responsive layouts using
+                    Flexbox, Grid and styling techniques.
+                </p>
 
-        <div class="detail-card">
-
-            <span>04 / PROGRAMMING</span>
-
-            <h2>Java</h2>
-
-            <p>
-                Learning programming fundamentals and
-                object-oriented programming.
-            </p>
+            </div>
 
         </div>
 
-        <div class="detail-card">
+        <div class="col-12 col-sm-6 col-lg-4">
 
-            <span>05 / SPECIALISATION</span>
+            <div class="card detail-card h-100">
 
-            <h2>Cybersecurity</h2>
+                <span>03 / INTERACTIVITY</span>
 
-            <p>
-                Exploring information security and
-                digital forensics concepts.
-            </p>
+                <h2>JavaScript</h2>
+
+                <p>
+                    Creating interactive and dynamic
+                    website features.
+                </p>
+
+            </div>
 
         </div>
 
-        <div class="detail-card">
+        <div class="col-12 col-sm-6 col-lg-4">
 
-            <span>06 / COLLABORATION</span>
+            <div class="card detail-card h-100">
 
-            <h2>GitHub</h2>
+                <span>04 / PROGRAMMING</span>
 
-            <p>
-                Working with repositories, branches,
-                commits, issues and pull requests.
-            </p>
+                <h2>Java</h2>
+
+                <p>
+                    Learning programming fundamentals
+                    and object-oriented programming.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-4">
+
+            <div class="card detail-card h-100">
+
+                <span>05 / SPECIALISATION</span>
+
+                <h2>Cybersecurity</h2>
+
+                <p>
+                    Exploring information security
+                    and digital forensics concepts.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-4">
+
+            <div class="card detail-card h-100">
+
+                <span>06 / COLLABORATION</span>
+
+                <h2>GitHub</h2>
+
+                <p>
+                    Working with repositories,
+                    branches, commits and pull requests.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-4">
+
+            <div class="card detail-card h-100">
+
+                <span>07 / FRAMEWORK</span>
+
+                <h2>Bootstrap</h2>
+
+                <p>
+                    Building responsive websites using
+                    Bootstrap components and its grid system.
+                </p>
+
+            </div>
 
         </div>
 
     </div>
     `,
 
-
-    // CARD 4: MY INTERESTS
-
     `
     <p class="panel-label">04 / BEYOND THE CLASSROOM</p>
 
-    <h1 class="panel-title">
+    <h1 class="panel-title" id="panelTitle">
         The things <em>I enjoy.</em>
     </h1>
 
-    <div class="gallery">
+    <div class="row g-4">
 
-        <div class="gallery-item">
+        <div class="col-12 col-md-4 gallery-item">
 
-            <img
-                src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=800&q=85"
-                alt="Singing"
-            >
+            <div class="gallery-image">
+
+                <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=800&q=85"
+                    alt="Singing">
+
+            </div>
 
             <h3>Singing</h3>
 
@@ -669,12 +959,14 @@ const panelData = [
 
         </div>
 
-        <div class="gallery-item">
+        <div class="col-12 col-md-4 gallery-item">
 
-            <img
-                src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=800&q=85"
-                alt="Cinema"
-            >
+            <div class="gallery-image">
+
+                <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=800&q=85"
+                    alt="Cinema">
+
+            </div>
 
             <h3>Crime Series</h3>
 
@@ -685,12 +977,14 @@ const panelData = [
 
         </div>
 
-        <div class="gallery-item">
+        <div class="col-12 col-md-4 gallery-item">
 
-            <img
-                src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?w=800&q=85"
-                alt="Playing Games"
-            >
+            <div class="gallery-image">
+
+                <img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?w=800&q=85"
+                    alt="Gaming">
+
+            </div>
 
             <h3>Playing Games</h3>
 
@@ -704,25 +998,24 @@ const panelData = [
     </div>
     `,
 
-
-    // CARD 5: MY DREAMS
-
     `
     <p class="panel-label">05 / THE FUTURE</p>
 
-    <h1 class="panel-title">
+    <h1 class="panel-title" id="panelTitle">
         Everything I <em>aspire to be.</em>
     </h1>
 
-    <div class="panel-grid">
+    <div class="row g-5 align-items-center">
 
-        <img
-            class="panel-image"
-            src="images/dream.jpg"
-            alt="My Dream Motorcycle"
-        >
+        <div class="col-12 col-md-6">
 
-        <div class="panel-text">
+            <img class="panel-image"
+                src="images/dream.jpg"
+                alt="My Dream Motorcycle">
+
+        </div>
+
+        <div class="col-12 col-md-6 panel-text">
 
             <h2>My Goals in Life</h2>
 
@@ -755,141 +1048,57 @@ const panelData = [
 
 ];
 
+const infoPanel = document.getElementById("infoPanel");
+const panelContent = document.getElementById("panelContent");
 
-// ==============================
-// OPEN INFORMATION PANEL
-// ==============================
+const portfolioModal = new bootstrap.Modal(infoPanel);
 
 let previousFocus = null;
 
-let panelTimer;
-
 function openPanel(index) {
-
-    clearTimeout(panelTimer);
 
     previousFocus = document.activeElement;
 
     panelContent.innerHTML = panelData[index];
 
-    infoPanel.hidden = false;
+    infoPanel.querySelector(".modal-body").scrollTop = 0;
 
-    infoPanel.scrollTop = 0;
-
-    document.body.style.overflow = "hidden";
-
-    requestAnimationFrame(function () {
-
-        requestAnimationFrame(function () {
-
-            if (!infoPanel.hidden) {
-
-                infoPanel.classList.add("open");
-
-                closeButton.focus();
-
-            }
-
-        });
-
-    });
+    portfolioModal.show();
 
 }
 
+infoPanel.addEventListener("hidden.bs.modal", function () {
 
-// ==============================
-// CLOSE INFORMATION PANEL
-// ==============================
+    if (previousFocus) {
+        previousFocus.focus();
+    }
 
-function closePanel() {
-
-    clearTimeout(panelTimer);
-
-    infoPanel.classList.remove("open");
-
-    panelTimer = setTimeout(function () {
-
-        infoPanel.hidden = true;
-
-        document.body.style.overflow = "";
-
-        if (previousFocus) {
-
-            previousFocus.focus();
-
-        }
-
-    }, 700);
-
-}
-
-
-// ==============================
-// KEYBOARD CONTROLS
-// ==============================
+});
 
 document.addEventListener("keydown", function (event) {
 
-    if (!infoPanel.hidden) {
-
-        if (event.key === "Escape") {
-
-            closePanel();
-
-        }
-
-        if (event.key === "Tab") {
-
-            const focusable = infoPanel.querySelectorAll(
-                "button, a[href], input, [tabindex='0']"
-            );
-
-            const first = focusable[0];
-
-            const last = focusable[focusable.length - 1];
-
-            if (
-                event.shiftKey &&
-                document.activeElement === first
-            ) {
-
-                event.preventDefault();
-
-                last.focus();
-
-            } else if (
-                !event.shiftKey &&
-                document.activeElement === last
-            ) {
-
-                event.preventDefault();
-
-                first.focus();
-
-            }
-
-        }
-
+    if (
+        infoPanel.classList.contains("show") ||
+        event.target.closest("input, .music-player, .mini-player")
+    ) {
         return;
-
     }
 
     if (event.key === "ArrowRight") {
 
+        event.preventDefault();
         nextSlide();
 
     } else if (event.key === "ArrowLeft") {
 
+        event.preventDefault();
         previousSlide();
 
     }
 
 });
 
-
-// ==============================
-// CUSTOM SPARKLE CURSOR
-// ==============================
+// Custom sparkle cursor
 
 const sparkleCursor = document.getElementById("sparkleCursor");
 
@@ -901,8 +1110,17 @@ const reducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
 );
 
+function hideSparkle() {
 
-// Move Sparkle Cursor
+    document.body.classList.remove("custom-cursor");
+
+    sparkleCursor.classList.remove(
+        "visible",
+        "hover",
+        "click"
+    );
+
+}
 
 document.addEventListener("pointermove", function (event) {
 
@@ -913,7 +1131,6 @@ document.addEventListener("pointermove", function (event) {
     ) {
 
         hideSparkle();
-
         return;
 
     }
@@ -923,26 +1140,18 @@ document.addEventListener("pointermove", function (event) {
     sparkleCursor.classList.add("visible");
 
     sparkleCursor.style.left = event.clientX + "px";
-
     sparkleCursor.style.top = event.clientY + "px";
 
-
-    // Hover Over Clickable Elements
-
-    if (event.target.closest("button, a, .slide")) {
-
-        sparkleCursor.classList.add("hover");
-
-    } else {
-
-        sparkleCursor.classList.remove("hover");
-
-    }
+    sparkleCursor.classList.toggle(
+        "hover",
+        Boolean(
+            event.target.closest(
+                "button, a, input, .portfolio-slide"
+            )
+        )
+    );
 
 });
-
-
-// Click Animation
 
 document.addEventListener("pointerdown", function (event) {
 
@@ -958,38 +1167,13 @@ document.addEventListener("pointerdown", function (event) {
 
 });
 
-
-// Release Animation
-
-window.addEventListener("pointerup", function () {
+document.addEventListener("pointerup", function () {
 
     sparkleCursor.classList.remove("click");
 
 });
 
-window.addEventListener("pointercancel", function () {
-
-    sparkleCursor.classList.remove("click");
-
-});
-
-
-// Hide Sparkle and Restore Normal Cursor
-
-function hideSparkle() {
-
-    sparkleCursor.classList.remove(
-        "visible",
-        "hover",
-        "click"
-    );
-
-    document.body.classList.remove("custom-cursor");
-
-}
-
-
-// Hide Cursor When Leaving Website
+document.addEventListener("pointercancel", hideSparkle);
 
 document.documentElement.addEventListener(
     "pointerleave",
@@ -998,16 +1182,8 @@ document.documentElement.addEventListener(
 
 window.addEventListener("blur", hideSparkle);
 
-
-// Handle Changes in Input Device
-
 mouseDevice.addEventListener("change", hideSparkle);
 
 reducedMotion.addEventListener("change", hideSparkle);
-
-
-// ==============================
-// INITIALISE THE CAROUSEL
-// ==============================
 
 updateCarousel();

@@ -1,5 +1,3 @@
-
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -9,30 +7,30 @@
 
     <title>Irene Grace Gabuyo | Personal Portfolio</title>
 
-    <link rel="stylesheet" href="css/rwd.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
 
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/rwd.css">
 </head>
 
 <body>
 
-    <!-- Loading Screen -->
-
+    <!-- Loading screen -->
     <div class="loader" id="loader">
         <h1>IGG.</h1>
         <p>WELCOME TO MY WORLD</p>
 
         <span id="loadingNumber">0%</span>
 
-        <div class="loading-line">
-            <div id="loadingProgress"></div>
+        <div class="progress loading-line">
+            <div class="progress-bar" id="loadingProgress"></div>
         </div>
     </div>
 
-
-    <!-- Header -->
-
-    <header class="header">
+    <header class="header container-fluid d-flex justify-content-between align-items-start">
 
         <div class="identity">
             <h2>Irene Grace Gabuyo</h2>
@@ -40,32 +38,27 @@
             <p>Cybersecurity &amp; Forensics</p>
         </div>
 
-        <div class="header-actions">
+        <div class="header-actions d-flex align-items-center">
 
-            <!-- Dark and Default Mode Button -->
+            <button class="btn theme-button" id="themeToggle"
+                aria-label="Switch to dark mode">
 
-            <button class="theme-button" id="themeToggle"
-                    aria-label="Switch to dark mode">
+                <i class="bi bi-moon-stars" id="themeIcon"></i>
 
-                <span id="themeIcon">&#9790;</span>
                 <span id="themeText">Dark Mode</span>
-
             </button>
 
-            <button class="about-button" onclick="openPanel(0)">
-                About Me &#8599;
+            <button class="btn about-button" onclick="openPanel(0)">
+                About Me <i class="bi bi-arrow-up-right"></i>
             </button>
 
         </div>
 
     </header>
 
-
-    <!-- Main Portfolio -->
-
     <main class="portfolio">
 
-        <div class="portfolio-intro">
+        <div class="portfolio-intro text-center">
 
             <p>A PERSONAL COLLECTION — 2026</p>
 
@@ -75,184 +68,92 @@
 
         </div>
 
-
-        <!-- Horizontal Carousel -->
-
-        <div class="carousel" id="carousel">
+        <!-- Custom portfolio carousel -->
+        <div class="portfolio-carousel" id="carousel">
 
             <div class="carousel-track">
 
+                <button class="portfolio-slide active" data-index="0">
 
-                <!-- Card 1: About Me -->
-
-                <button class="slide active" data-index="0">
-
-                    <img
-                        src="images/profile2.jpg"
+                    <img src="images/profile2.jpg"
                         alt="My Profile Picture"
-                        draggable="false"
-                    >
+                        draggable="false">
 
                     <span class="slide-overlay"></span>
 
                     <span class="slide-content">
-
-                        <span class="slide-label">
-                            01 / INTRODUCTION
-                        </span>
-
-                        <span class="slide-title">
-                            About Me
-                        </span>
-
-                        <span class="slide-description">
-                            Get to know me.
-                        </span>
-
-                        <span class="explore">
-                            EXPLORE &#8599;
-                        </span>
-
+                        <span class="slide-label">01 / INTRODUCTION</span>
+                        <span class="slide-title">About Me</span>
+                        <span class="slide-description">Get to know me.</span>
+                        <span class="explore">EXPLORE ↗</span>
                     </span>
 
                 </button>
 
+                <button class="portfolio-slide" data-index="1">
 
-                <!-- Card 2: Education -->
-
-                <button class="slide" data-index="1">
-
-                    <img
-                        src="https://cdn.manilastandard.net/wp-content/uploads/2024/06/B2-3apc-696x366.jpeg"
+                    <img src="https://cdn.manilastandard.net/wp-content/uploads/2024/06/B2-3apc-696x366.jpeg"
                         alt="Education"
-                        draggable="false"
-                    >
+                        draggable="false">
 
                     <span class="slide-overlay"></span>
 
                     <span class="slide-content">
-
-                        <span class="slide-label">
-                            02 / MY JOURNEY
-                        </span>
-
-                        <span class="slide-title">
-                            Education
-                        </span>
-
-                        <span class="slide-description">
-                            Learning and growing.
-                        </span>
-
-                        <span class="explore">
-                            EXPLORE &#8599;
-                        </span>
-
+                        <span class="slide-label">02 / MY JOURNEY</span>
+                        <span class="slide-title">Education</span>
+                        <span class="slide-description">Learning and growing.</span>
+                        <span class="explore">EXPLORE ↗</span>
                     </span>
 
                 </button>
 
+                <button class="portfolio-slide" data-index="2">
 
-                <!-- Card 3: My Skills -->
-
-                <button class="slide" data-index="2">
-
-                    <img
-                        src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1200&amp;q=85"
+                    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1200&q=85"
                         alt="Programming and Technology"
-                        draggable="false"
-                    >
+                        draggable="false">
 
                     <span class="slide-overlay"></span>
 
                     <span class="slide-content">
-
-                        <span class="slide-label">
-                            03 / WHAT I DO
-                        </span>
-
-                        <span class="slide-title">
-                            My Skills
-                        </span>
-
-                        <span class="slide-description">
-                            Technology meets creativity.
-                        </span>
-
-                        <span class="explore">
-                            EXPLORE &#8599;
-                        </span>
-
+                        <span class="slide-label">03 / WHAT I DO</span>
+                        <span class="slide-title">My Skills</span>
+                        <span class="slide-description">Technology meets creativity.</span>
+                        <span class="explore">EXPLORE ↗</span>
                     </span>
 
                 </button>
 
+                <button class="portfolio-slide" data-index="3">
 
-                <!-- Card 4: My Interests -->
-
-                <button class="slide" data-index="3">
-
-                    <img
-                        src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=1200&amp;q=85"
+                    <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=1200&q=85"
                         alt="Music and Singing"
-                        draggable="false"
-                    >
+                        draggable="false">
 
                     <span class="slide-overlay"></span>
 
                     <span class="slide-content">
-
-                        <span class="slide-label">
-                            04 / BEYOND THE CLASSROOM
-                        </span>
-
-                        <span class="slide-title">
-                            My Interests
-                        </span>
-
-                        <span class="slide-description">
-                            The things I enjoy.
-                        </span>
-
-                        <span class="explore">
-                            EXPLORE &#8599;
-                        </span>
-
+                        <span class="slide-label">04 / BEYOND THE CLASSROOM</span>
+                        <span class="slide-title">My Interests</span>
+                        <span class="slide-description">The things I enjoy.</span>
+                        <span class="explore">EXPLORE ↗</span>
                     </span>
 
                 </button>
 
+                <button class="portfolio-slide" data-index="4">
 
-                <!-- Card 5: My Dreams -->
-
-                <button class="slide" data-index="4">
-
-                    <img
-                        src="images/dream.jpg"
+                    <img src="images/dream.jpg"
                         alt="My Dream Motorcycle"
-                        draggable="false"
-                    >
+                        draggable="false">
 
                     <span class="slide-overlay"></span>
 
                     <span class="slide-content">
-
-                        <span class="slide-label">
-                            05 / THE FUTURE
-                        </span>
-
-                        <span class="slide-title">
-                            My Dreams
-                        </span>
-
-                        <span class="slide-description">
-                            Everything I aspire to be.
-                        </span>
-
-                        <span class="explore">
-                            EXPLORE &#8599;
-                        </span>
-
+                        <span class="slide-label">05 / THE FUTURE</span>
+                        <span class="slide-title">My Dreams</span>
+                        <span class="slide-description">Everything I aspire to be.</span>
+                        <span class="explore">EXPLORE ↗</span>
                     </span>
 
                 </button>
@@ -261,95 +162,99 @@
 
         </div>
 
+        <div class="carousel-controls d-flex justify-content-center align-items-center">
 
-        <!-- Carousel Controls -->
+            <button class="btn arrow-button" id="prevButton"
+                aria-label="Previous slide">
 
-        <div class="carousel-controls">
+                <i class="bi bi-arrow-left"></i>
 
-            <button class="arrow-button"
-                    id="prevButton"
-                    aria-label="Previous slide">
-                &#8592;
             </button>
 
             <div class="slide-counter">
-
                 <span id="currentSlide">01</span>
                 <span class="counter-divider">/</span>
                 <span>05</span>
-
             </div>
 
-            <button class="arrow-button"
-                    id="nextButton"
-                    aria-label="Next slide">
-                &#8594;
+            <button class="btn arrow-button" id="nextButton"
+                aria-label="Next slide">
+
+                <i class="bi bi-arrow-right"></i>
+
             </button>
 
         </div>
 
+        <div class="dots d-flex justify-content-center" id="dots"></div>
 
-        <!-- Navigation Dots -->
-
-        <div class="dots" id="dots"></div>
-
-        <p class="instruction">
+        <p class="instruction text-center">
             DRAG, SCROLL OR USE THE ARROWS TO EXPLORE
         </p>
 
     </main>
 
+    <!-- Bootstrap information modal -->
+    <div class="modal fade" id="infoPanel" tabindex="-1"
+        aria-labelledby="panelTitle" aria-hidden="true">
 
-    <!-- Information Panel -->
+        <div class="modal-dialog modal-fullscreen">
 
-    <div class="panel"
-         id="infoPanel"
-         role="dialog"
-         aria-modal="true"
-         aria-label="Portfolio information"
-         hidden>
+            <div class="modal-content portfolio-panel">
 
-        <div class="panel-header">
+                <div class="modal-header panel-header">
 
-            <p>IGG. — PERSONAL PORTFOLIO</p>
+                    <p>IGG. — PERSONAL PORTFOLIO</p>
 
-            <button class="close-button"
-                    id="closeButton"
-                    onclick="closePanel()">
-                CLOSE &#10005;
-            </button>
+                    <button class="btn close-button"
+                        data-bs-dismiss="modal">
+
+                        CLOSE <i class="bi bi-x-lg"></i>
+
+                    </button>
+
+                </div>
+
+                <div class="modal-body">
+
+                    <div class="container panel-content"
+                        id="panelContent">
+
+                    </div>
+
+                </div>
+
+            </div>
 
         </div>
 
-        <div class="panel-content" id="panelContent"></div>
-
     </div>
 
-
-    <!-- Footer and Social Media Links -->
-
-    <footer class="footer">
+    <footer class="footer container-fluid d-flex flex-wrap justify-content-between align-items-center">
 
         <p>DESIGNED &amp; DEVELOPED BY IGG.</p>
 
-        <div class="footer-links">
+        <div class="footer-links d-flex flex-wrap justify-content-center">
 
             <a href="https://www.instagram.com/needsomegraceee/"
-               target="_blank"
-               rel="noopener noreferrer">
-                Instagram &#8599;
+                target="_blank" rel="noopener noreferrer">
+
+                Instagram <i class="bi bi-arrow-up-right"></i>
+
             </a>
 
             <a href="https://www.facebook.com/irenegrace.gabuyo/"
-               target="_blank"
-               rel="noopener noreferrer">
-                Facebook &#8599;
+                target="_blank" rel="noopener noreferrer">
+
+                Facebook <i class="bi bi-arrow-up-right"></i>
+
             </a>
 
             <a href="https://github.com/irngracee"
-               target="_blank"
-               rel="noopener noreferrer">
-                GitHub &#8599;
+                target="_blank" rel="noopener noreferrer">
+
+                GitHub <i class="bi bi-arrow-up-right"></i>
+
             </a>
 
         </div>
@@ -358,27 +263,137 @@
 
     </footer>
 
+    <!-- Vinyl music player -->
+    <audio id="backgroundMusic" preload="metadata"></audio>
 
-    <!-- Custom Sparkle Cursor -->
+    <aside class="music-player" id="musicPlayer"
+        aria-label="Music player">
 
-    <div class="sparkle-cursor"
-         id="sparkleCursor"
-         aria-hidden="true">
+        <div class="player-top d-flex justify-content-between align-items-center">
 
-        <svg viewBox="0 0 32 32">
+            <span>
+                <i class="bi bi-music-note-beamed"></i>
+                MY LITTLE SOUNDTRACK
+            </span>
 
-            <path d="M16 0
-                     Q17 14 32 16
-                     Q17 18 16 32
-                     Q14 18 0 16
-                     Q14 14 16 0Z"/>
+            <button class="player-icon" id="minimizePlayer"
+                aria-label="Minimise music player">
 
+                <i class="bi bi-dash-lg"></i>
+
+            </button>
+
+        </div>
+
+        <div class="player-main d-flex align-items-center gap-3">
+
+            <div class="vinyl" id="vinyl">
+
+                <div class="vinyl-centre">
+
+                    <img id="albumCover" alt="Album cover" hidden>
+
+                    <span id="vinylLabel">IGG.</span>
+
+                </div>
+
+                <div class="vinyl-hole"></div>
+
+            </div>
+
+            <div class="song-info flex-grow-1">
+
+                <p class="music-status" id="musicStatus"
+                    aria-live="polite">
+                    READY TO PLAY
+                </p>
+
+                <h3 id="songTitle">Song One</h3>
+
+                <p id="artistName">Artist Name</p>
+
+                <div class="music-controls d-flex align-items-center justify-content-center gap-3">
+
+                    <button class="player-icon" id="previousSong"
+                        aria-label="Previous song">
+
+                        <i class="bi bi-skip-start-fill"></i>
+
+                    </button>
+
+                    <button class="play-button" id="playButton"
+                        aria-label="Play music">
+
+                        <i class="bi bi-play-fill" id="playIcon"></i>
+
+                    </button>
+
+                    <button class="player-icon" id="nextSong"
+                        aria-label="Next song">
+
+                        <i class="bi bi-skip-end-fill"></i>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="music-progress">
+
+            <input type="range" class="form-range"
+                id="musicProgress"
+                min="0" max="100" value="0" step="0.1"
+                aria-label="Music playback position">
+
+            <div class="music-time d-flex justify-content-between">
+
+                <span id="currentTime">0:00</span>
+                <span id="duration">0:00</span>
+
+            </div>
+
+        </div>
+
+        <div class="volume-control d-flex align-items-center gap-2">
+
+            <button class="player-icon" id="muteButton"
+                aria-label="Mute music">
+
+                <i class="bi bi-volume-up-fill" id="volumeIcon"></i>
+
+            </button>
+
+            <input type="range" class="form-range"
+                id="volumeSlider"
+                min="0" max="1" step="0.01" value="0.35"
+                aria-label="Music volume">
+
+            <span id="volumeValue">35%</span>
+
+        </div>
+
+    </aside>
+
+    <button class="mini-player" id="expandPlayer"
+        aria-label="Expand music player" hidden>
+
+        <span class="mini-vinyl" id="miniVinyl"></span>
+
+    </button>
+
+    <div class="sparkle-cursor" id="sparkleCursor"
+        aria-hidden="true">
+
+        <svg viewBox="0 0 24 24">
+            <path d="M12 0 Q13 11 24 12 Q13 13 12 24 Q11 13 0 12 Q11 11 12 0 Z"/>
         </svg>
 
     </div>
 
-
-    <!-- External JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
     <script src="js/myScript.js"></script>
 
